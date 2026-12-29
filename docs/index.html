@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AudEBook: read along with your audiobook</title>
-<meta name="description" content="AudEBook is a free Android app that syncs an audiobook with its eBook, highlighting every word as the narrator reads it. Everything runs on your phone.">
-<meta property="og:title" content="AudEBook: read along with your audiobook">
-<meta property="og:description" content="Sync an audiobook with its eBook on Android. Every word highlighted as it's read, all on your phone.">
+<title>AudEBook - audiobook and eBook sync for Android</title>
+<meta name="description" content="AudEBook is a free Android app that highlights an eBook as its audiobook plays. It works offline.">
+<meta property="og:title" content="AudEBook">
+<meta property="og:description" content="A free Android app that highlights an eBook as its audiobook plays.">
 <meta property="og:image" content="https://farhannibal.github.io/AudEbook/play-store/feature-graphic-1024x500.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="play-store/icon-512.png">
@@ -88,6 +88,9 @@
   .btn.small { padding: .45rem .95rem; font-size: .9rem; }
   .buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 .75rem; }
   .fine { font-size: .9rem; color: var(--muted); }
+  /* Google's badge has transparent padding built in; this lines its visible edge up with the buttons */
+  .badge { display: inline-flex; margin: -.7rem -.55rem; }
+  .badge img { height: 4.6rem; width: auto; }
 
   /* Hero */
   .hero { padding: 4.5rem 0 3.5rem; background: linear-gradient(180deg, var(--bg-soft), var(--bg)); }
@@ -215,7 +218,7 @@
     <nav class="links">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
-      <a href="#start">Get started</a>
+      <a href="#start">Setup</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn primary small" href="#download">Download</a>
@@ -227,15 +230,15 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Read along with your audiobook. <span>Every word, in sync.</span></h1>
-        <p class="lead">AudEBook plays your audiobook and highlights each word in the eBook as the
-        narrator reads it, so you can listen, read, or switch between the two without losing
-        your place.</p>
+        <h1>Listen to an audiobook and follow along in the eBook</h1>
+        <p class="lead">AudEBook is a free Android app. Give it an EPUB and the audiobook of the
+        same book, press play, and it highlights the text as it's read and scrolls the page to
+        keep up.</p>
         <div class="buttons">
-          <a class="btn primary" href="#download">Get the app</a>
-          <a class="btn ghost" href="#start">How to get started</a>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.farhannibal.audebook"><img src="media/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>
+          <a class="btn ghost" href="#start">Setup guide</a>
         </div>
-        <p class="fine">Free for Android. Works offline. Your books never leave your phone.</p>
+        <p class="fine">Android 8.0 and up. Free, and it works offline.</p>
       </div>
       <div class="phone">
         <video src="media/hero-reading.mp4" poster="media/hero-reading.jpg" width="480" height="1040"
@@ -247,8 +250,8 @@
 
   <section id="demo">
     <div class="wrap center">
-      <h2>See it in action</h2>
-      <p class="lead">A quick look at a book and its audiobook playing together.</p>
+      <h2>Screen recordings</h2>
+      <p class="lead">Recorded on a phone, with two public-domain books.</p>
       <div class="clips">
         <figure>
           <div class="phone">
@@ -256,7 +259,7 @@
               muted loop playsinline preload="none" data-autoplay
               aria-label="Frankenstein being read along, the highlight moving down the page with the narrator"></video>
           </div>
-          <figcaption>Follows the narrator</figcaption>
+          <figcaption>Frankenstein</figcaption>
         </figure>
         <figure>
           <div class="phone">
@@ -264,7 +267,7 @@
               muted loop playsinline preload="none" data-autoplay
               aria-label="Raising the playback speed and the text size while the book keeps syncing"></video>
           </div>
-          <figcaption>Change the speed or text size</figcaption>
+          <figcaption>Changing the speed and text size mid-chapter</figcaption>
         </figure>
       </div>
     </div>
@@ -273,39 +276,38 @@
   <section id="features" class="soft">
     <div class="wrap">
       <div class="center">
-        <h2>What it does</h2>
-        <p class="lead">Open an eBook, add its audiobook, and press play.</p>
+        <h2>Features</h2>
       </div>
       <div class="grid">
         <div class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><rect x="13" y="15" width="7" height="4" rx="1" fill="currentColor" stroke="none"/></svg></div>
-          <h3>Highlights as it's read</h3>
-          <p>The sentence being read lights up and the current word is marked, so you never lose your place.</p>
+          <h3>Highlighting</h3>
+          <p>The passage being read is shaded, and a second marker follows the narrator word by word.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div>
-          <h3>Start anywhere</h3>
-          <p>Play the audiobook from wherever you like. The app works out which page you're on.</p>
+          <h3>Start from any point</h3>
+          <p>There's no sync file to find or make. Start the audio anywhere and the highlight shows up after a few seconds.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M7 15l5 5 5-5"/></svg></div>
-          <h3>Turns the page for you</h3>
-          <p>The page scrolls along as the narrator reads. Scroll back to check something and it waits until you're done.</p>
+          <h3>Auto-scroll</h3>
+          <p>The page scrolls to keep up with the narrator. Touch the screen to scroll back and it stops for a moment before carrying on.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M12 3v2"/></svg></div>
-          <h3>Listen faster</h3>
-          <p>Play at up to 5x and the highlighting keeps up. The time left is shown at your speed.</p>
+          <h3>Up to 5x speed</h3>
+          <p>Syncing still works when you speed up. Remaining time is shown at your speed, so 12 hours at 2x shows as 6.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <h3>Books split into chapters</h3>
-          <p>If your audiobook comes as one file per chapter, it plays straight through as one book.</p>
+          <h3>Chapter files</h3>
+          <p>If the audiobook is a folder of chapter MP3s, they play back to back as one book.</p>
         </div>
         <div class="card">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>Stays on your phone</h3>
-          <p>No account and no ads, and nothing gets uploaded. It works offline too.</p>
+          <h3>Offline</h3>
+          <p>Nothing is uploaded and there's no account to make. Once a book is added, you don't need a connection.</p>
         </div>
       </div>
     </div>
@@ -315,21 +317,20 @@
     <div class="wrap">
       <div class="center">
         <h2>How it works</h2>
-        <p class="lead">There's nothing to prepare. Just bring the eBook and its audiobook.</p>
+        <p class="lead">You don't need any sync files.</p>
       </div>
       <div class="flow">
         <div class="card">
           <h3>Press play</h3>
-          <p>Start the audiobook from wherever you like.</p>
+          <p>Anywhere in the book.</p>
         </div>
         <div class="card">
           <h3>It listens</h3>
-          <p>AudEBook listens a little ahead of you and finds the same words in the eBook.</p>
+          <p>It hears the next few seconds of narration and looks for those words in the eBook.</p>
         </div>
         <div class="card">
-          <h3>You read along</h3>
-          <p>The words light up as they're read and the page moves with them. Pause, skip or change
-          speed whenever you want.</p>
+          <h3>Read along</h3>
+          <p>The text it found is highlighted, and the page scrolls with it.</p>
         </div>
       </div>
     </div>
@@ -338,22 +339,22 @@
   <section id="start" class="soft">
     <div class="wrap">
       <div class="center">
-        <h2>Get started</h2>
-        <p class="lead">Setting up a book takes about a minute.</p>
+        <h2>Setup</h2>
+        <p class="lead">About a minute per book.</p>
       </div>
       <div class="start">
         <div>
           <h3>What you need</h3>
           <ul class="checklist">
-            <li>An Android phone running Android 8.0 or newer (64-bit, as nearly all recent phones are).</li>
-            <li>An eBook in <strong>EPUB</strong> format, without DRM.</li>
-            <li>The same book as an audiobook, without DRM: one file (MP3, M4B, M4A, OGG, FLAC and more) or one file per chapter.</li>
-            <li>An <strong>English</strong> recording of the same edition, or close to it.</li>
+            <li>An Android phone on Android 8.0 or newer (64-bit).</li>
+            <li>The eBook as an <strong>EPUB</strong> file, without DRM.</li>
+            <li>The audiobook, also without DRM. A single file (MP3, M4B, M4A, OGG, FLAC and others) or one file per chapter both work.</li>
+            <li>An <strong>English</strong> narration of the same edition, or close to it.</li>
           </ul>
 
-          <h3>Tip: keep each book in its own folder</h3>
-          <p>Put the eBook and its audio files together in one folder. AudEBook can then add both
-          in one step, and it plays chapter files in order by their names.</p>
+          <h3>Keep each book in its own folder</h3>
+          <p>If the EPUB and its audio files share a folder, you can add both in one go. Chapter
+          files play in order of their names.</p>
           <div class="tree" aria-label="Example folder layout"><span class="dim">Audiobooks/</span>
 └── Alice in Wonderland/
     ├── alice-in-wonderland.epub
@@ -361,33 +362,30 @@
     ├── chapter_02.mp3
     ├── <span class="dim">…</span>
     └── chapter_12.mp3</div>
-          <p class="fine">Number your files with leading zeros or plain numbers ("Chapter 2" comes
-          before "Chapter 10" either way). Files in subfolders aren't included.</p>
+          <p class="fine">"Chapter 2" sorts before "Chapter 10", so leading zeros are optional.
+          Subfolders are ignored.</p>
         </div>
 
         <div>
-          <h3>Set up a book</h3>
+          <h3>Adding a book</h3>
           <ol class="steps">
             <li>
               <h3>Add the book</h3>
-              <p>Tap <strong>+</strong> on the bookshelf and choose <strong>eBook and audiobook
-              together</strong>. Pick the book's folder and allow
-              access.</p>
+              <p>Tap <strong>+</strong> on the bookshelf, choose <strong>eBook and audiobook
+              together</strong> and pick the folder.</p>
             </li>
             <li>
-              <h3>Or add them separately</h3>
-              <p>If the audio is stored somewhere else, choose <strong>eBook only</strong>, open the book, then tap <strong>Load Audio Book</strong> and pick the
-              audio file or its folder.</p>
+              <h3>Audio stored somewhere else?</h3>
+              <p>Choose <strong>eBook only</strong> instead. Then open the book, tap
+              <strong>Load Audio Book</strong> and pick the audio file or folder.</p>
             </li>
             <li>
               <h3>Press play</h3>
-              <p>Open the book and play. Within a few seconds the text the narrator is reading is
-              highlighted and the page starts following along.</p>
+              <p>The highlight should appear within a few seconds.</p>
             </li>
             <li>
-              <h3>Nudge it with Anchor if needed</h3>
-              <p>If the highlight ever lands in the wrong place, scroll to the paragraph being
-              read and tap the <strong>anchor</strong> button. AudEBook resyncs from there.</p>
+              <h3>If the highlight is off</h3>
+              <p>Scroll to the paragraph being read and tap the <strong>anchor</strong> button.</p>
             </li>
           </ol>
           <figure class="walkthrough">
@@ -396,15 +394,15 @@
                 muted loop playsinline controls preload="none" data-autoplay
                 aria-label="Adding a book: picking the folder with the eBook and its audiobook, then opening it"></video>
             </div>
-            <figcaption>Adding a book from its folder</figcaption>
+            <figcaption>Adding a book from a folder</figcaption>
           </figure>
         </div>
       </div>
 
       <div class="note">
-        <p><strong>Looking for books to try?</strong> Public-domain classics are a great start:
-        get the eBook from <a href="https://standardebooks.org/">Standard Ebooks</a> and a free
-        recording of the same title from <a href="https://librivox.org/">LibriVox</a>.</p>
+        <p><strong>Need a book to try it with?</strong> <a href="https://standardebooks.org/">Standard
+        Ebooks</a> has free EPUBs of public-domain classics, and <a href="https://librivox.org/">LibriVox</a>
+        has free recordings of most of them.</p>
       </div>
     </div>
   </section>
@@ -412,25 +410,23 @@
   <section id="screens">
     <div class="wrap">
       <div class="center">
-        <h2>Made to stay out of the way</h2>
-        <p class="lead">A dark theme and scrolling text by default, simple controls, and the font
-        settings right where you expect them.</p>
+        <h2>Screenshots</h2>
       </div>
       <div class="shots">
         <figure>
           <div class="phone"><img src="play-store/screenshots/5-reader-sync-alt.png" width="1080" height="1920" loading="lazy"
             alt="The reader following the narrator further into the chapter"></div>
-          <figcaption>Follows the narrator</figcaption>
+          <figcaption>Reading</figcaption>
         </figure>
         <figure class="wide">
           <div class="phone landscape"><img src="play-store/screenshots/2-reader-landscape.png" width="1920" height="1080" loading="lazy"
             alt="The reader in landscape, with the audio controls on a single row"></div>
-          <figcaption>Portrait or landscape</figcaption>
+          <figcaption>Landscape</figcaption>
         </figure>
         <figure>
           <div class="phone"><img src="play-store/screenshots/3-font-settings.png" width="1080" height="1920" loading="lazy"
             alt="Reader settings with typeface and font size at the top"></div>
-          <figcaption>Your fonts, your size</figcaption>
+          <figcaption>Text settings</figcaption>
         </figure>
       </div>
     </div>
@@ -439,32 +435,35 @@
   <section id="faq" class="soft">
     <div class="wrap">
       <div class="center">
-        <h2>Questions</h2>
+        <h2>FAQ</h2>
       </div>
       <div class="faq">
         <details>
-          <summary>The highlight is in the wrong place. What do I do?</summary>
-          <p>Scroll to the paragraph the narrator is reading and tap the anchor button. AudEBook
-          picks up from there.</p>
+          <summary>The highlight is in the wrong place</summary>
+          <p>Scroll to the paragraph the narrator is on and tap the anchor button. It'll carry on
+          from there.</p>
         </details>
         <details>
-          <summary>Which languages are supported?</summary>
-          <p>English for now, so the audiobook needs to be narrated in English.</p>
+          <summary>Does it work in other languages?</summary>
+          <p>Not yet. The audiobook needs to be narrated in English.</p>
         </details>
         <details>
-          <summary>Does the eBook have to match the audiobook exactly?</summary>
-          <p>No. Small differences, such as a narrator's introduction or a slightly different
-          edition, are fine. Abridged recordings and heavily edited editions don't sync as
-          well.</p>
+          <summary>Does the eBook need to match the audiobook exactly?</summary>
+          <p>No. A narrator's intro or a slightly different edition is fine. Abridged audiobooks
+          skip too much of the text to line up well.</p>
         </details>
         <details>
-          <summary>Does it need an internet connection?</summary>
-          <p>No. Everything happens on your phone, so you can read along anywhere.</p>
+          <summary>Do I need an internet connection?</summary>
+          <p>Only to download the app.</p>
         </details>
         <details>
-          <summary>Can I install the GitHub version and the Google Play version together?</summary>
-          <p>One can't update the other. To switch, uninstall the version you have first, then
-          install the other and add your books again.</p>
+          <summary>Is there an iPhone version?</summary>
+          <p>No, it's Android only.</p>
+        </details>
+        <details>
+          <summary>Can I have the GitHub and Google Play versions installed together?</summary>
+          <p>No. One can't update the other, so to switch, uninstall the one you have first.
+          You'll need to add your books again.</p>
         </details>
       </div>
     </div>
@@ -472,20 +471,14 @@
 
   <section id="download" class="cta">
     <div class="wrap center">
-      <h2>Start reading along</h2>
-      <p class="lead">AudEBook is free, with no ads or accounts.</p>
+      <h2>Download</h2>
+      <p class="lead">Free on Google Play.</p>
       <div class="buttons" style="justify-content:center">
-        <!--
-          GOOGLE PLAY PLACEHOLDER
-          Once the app is public on Google Play, replace this link's href with
-          https://play.google.com/store/apps/details?id=com.farhannibal.audebook
-          and its text with "Get it on Google Play" (or use Google's official badge image).
-        -->
-        <a class="btn primary" href="#download" aria-disabled="true">Coming soon to Google Play</a>
-        <a class="btn ghost" href="https://github.com/Farhannibal/AudEbook/releases/latest">Download the APK from GitHub</a>
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.farhannibal.audebook"><img src="media/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>
+        <a class="btn ghost" href="https://github.com/Farhannibal/AudEbook/releases/latest">APK on GitHub</a>
       </div>
-      <p class="fine">The APK is for Android 8.0 or newer on 64-bit phones. Open it on your phone
-      and allow installing from that source when Android asks.</p>
+      <p class="fine">The APK on GitHub is for phones without Google Play. When Android asks,
+      allow installs from your browser or file manager.</p>
     </div>
   </section>
 
